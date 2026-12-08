@@ -2,13 +2,13 @@
 
 <div align="center">
 
-<img src="./.github/banner.svg" alt="Advent of Code 2026 Banner" width="100%" />
+<img src=".github/banner.svg" alt="Advent of Code 2026 Banner" width="100%" />
 
 <br />
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Advent of Code](https://img.shields.io/badge/Advent%20of%20Code-2026-0f0f23?style=for-the-badge&logo=adventofcode&logoColor=00cc66)](https://adventofcode.com/2026)
-[![Stars Earned](https://img.shields.io/badge/Stars-4%20⭐-ffd700?style=for-the-badge&labelColor=0f0f23)](#-solutions)
+[![Stars Earned](https://img.shields.io/badge/Stars-4%20%E2%AD%90-ffd700?style=for-the-badge&labelColor=0f0f23)](#solutions)
 [![Last Commit](https://img.shields.io/github/last-commit/rishav-netizen/AdventOfCode2026?style=for-the-badge&color=00cc66&labelColor=0f0f23)](https://github.com/rishav-netizen/AdventOfCode2026/commits/main)
 [![Repo Size](https://img.shields.io/github/repo-size/rishav-netizen/AdventOfCode2026?style=for-the-badge&color=4cc9f0&labelColor=0f0f23)](https://github.com/rishav-netizen/AdventOfCode2026)
 
@@ -16,21 +16,17 @@
 
 **Quick Navigation**
 
-[✨ Solutions](#-solutions) • [📝 Puzzle Notes](#-notes) • [🏗️ Structure](#-structure) • [🚀 Run Locally](#-run)
+[✨ Solutions](#solutions) • [📝 Puzzle Notes](#notes) • [📁 Structure](#structure) • [🚀 Run Locally](#run)
 
 </div>
 
 ---
 
-Welcome to my **Advent of Code 2026** repository! This repo holds my clean, dependency-free Python solutions, complexity breakdowns, and quick-run tooling as I work through the puzzles day by day.
-
-<div align="center">
+Welcome to my **Advent of Code 2026** repository! This repo holds my clean, dependency-free Python solutions, complexity breakdowns, and quick-run commands as I work through the puzzles day by day.
 
 | ⭐ Stars Collected | 📅 Days Completed | 🐍 Language | 📦 External Dependencies |
 | :---: | :---: | :---: | :---: |
 | **4** | **2** (`Day 01` – `Day 02`) | **Python 3.11+** | **None (Stdlib Only)** |
-
-</div>
 
 ---
 
@@ -40,10 +36,10 @@ Welcome to my **Advent of Code 2026** repository! This repo holds my clean, depe
 
 | Day | Focus | Key Techniques | Time | Space | Stars | Links |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Day 01** | Frequency Analysis & Extremum Products | `Hash Map` `Sorting` | $O(N + U \log U)$ | $O(U)$ | ⭐⭐ | [Part 1](./Day1/part1/main.py) · [Part 2](./Day1/part2/main.py) · [Input](./Day1/input.txt) |
-| **Day 02** | Cyclic Ring Walk & Greedy Path Score | `Modular Math` `Greedy` | $O(N)$ | $O(N)$ | ⭐⭐ | [Part 1](./Day2/part1/main.py) · [Part 2](./Day2/part2/main.py) · [Input](./Day2/input.txt) |
+| **Day 01** | Frequency Analysis & Extremum Products | `Hash Map` `Sorting` | `O(N + U log U)` | `O(U)` | ⭐⭐ | [Part 1](./Day1/part1/main.py) · [Part 2](./Day1/part2/main.py) · [Input](./Day1/input.txt) |
+| **Day 02** | Cyclic Ring Walk & Greedy Path Score | `Modular Math` `Greedy` | `O(N)` | `O(N)` | ⭐⭐ | [Part 1](./Day2/part1/main.py) · [Part 2](./Day2/part2/main.py) · [Input](./Day2/input.txt) |
 
-> **Legend:** `⭐` Completed &nbsp;|&nbsp; `🚧` In Progress &nbsp;|&nbsp; `⬜` Pending &nbsp;&nbsp;•&nbsp;&nbsp; *$N$ = input size, $U$ = unique elements*
+> **Legend:** `⭐` Completed &nbsp;|&nbsp; `🚧` In Progress &nbsp;|&nbsp; `⬜` Pending &nbsp;&nbsp;•&nbsp;&nbsp; `N` = input size, `U` = unique elements
 
 ---
 
@@ -62,7 +58,7 @@ Click any day below to inspect the core algorithm, takeaways, and complexity not
   - **Part 1:** Product of the **3 most frequent** numbers.
   - **Part 2:** Product of the **3 least frequent** numbers.
 - **Approach:** Build a frequency dictionary `freq[num]`, sort `(num, count)` pairs in descending order by frequency, then slice the first 3 keys and last 3 keys (`[-1:-4:-1]`) to compute each product.
-- **Complexity:** $O(N + U \log U)$ time and $O(U)$ space for $N$ lines and $U$ unique numbers.
+- **Complexity:** `O(N + U log U)` time and `O(U)` space for `N` lines and `U` unique numbers.
 - **Solutions:** [Day1/part1/main.py](./Day1/part1/main.py) • [Day1/part2/main.py](./Day1/part2/main.py)
 
 </details>
@@ -74,16 +70,16 @@ Click any day below to inspect the core algorithm, takeaways, and complexity not
 
 - **Problem Core:** Traverse a 6-node cyclic color wheel starting at `r` (`0`), where staying on the current color takes a full loop of `6` steps:
 
-```text
-  r (0) ──▶ o (1) ──▶ y (2)
-    ▲                   │
-    │                   ▼
-  v (5) ◀── b (4) ◀── g (3)
-```
+  ```text
+    r (0) ──▶ o (1) ──▶ y (2)
+      ▲                   │
+      │                   ▼
+    v (5) ◀── b (4) ◀── g (3)
+  ```
 
 - **Part 1:** Walk the path character by character, summing forward modular distances `(nxt - cur) % 6` (using `6` whenever `distance == 0`).
 - **Part 2:** Count each color's occurrences and construct the highest-scoring permutation using the greedy priority order `"rvbgyo"`, then score the resulting stream with `calculate_score()`.
-- **Complexity:** $O(N)$ time and $O(N)$ space for a path of length $N$.
+- **Complexity:** `O(N)` time and `O(N)` space for a path of length `N`.
 - **Solutions:** [Day2/part1/main.py](./Day2/part1/main.py) • [Day2/part2/main.py](./Day2/part2/main.py)
 
 </details>
@@ -92,7 +88,7 @@ Click any day below to inspect the core algorithm, takeaways, and complexity not
 
 <a name="structure"></a>
 
-## 🏗️ Repository Structure
+## 📁 Repository Structure
 
 Every day follows a clean, self-contained layout with shared input and isolated `part1` / `part2` entry points:
 
@@ -117,16 +113,16 @@ AdventOfCode2026/
 
 ```mermaid
 flowchart LR
-    I["📄 DayN/input.txt"] --> P1["🐍 part1/main.py"]
-    I --> P2["🐍 part2/main.py"]
-    P1 --> O1["⭐ Part 1 Output"]
-    P2 --> O2["⭐ Part 2 Output"]
+    I["DayN/input.txt"] --> P1["part1/main.py"]
+    I --> P2["part2/main.py"]
+    P1 --> O1["Part 1 Output"]
+    P2 --> O2["Part 2 Output"]
 
-    style I fill:#131633,stroke:#4cc9f0,color:#ffffff
-    style P1 fill:#132234,stroke:#00cc66,color:#2ee57d
-    style P2 fill:#132234,stroke:#00cc66,color:#2ee57d
-    style O1 fill:#191b34,stroke:#ffd700,color:#ffd700
-    style O2 fill:#191b34,stroke:#ffd700,color:#ffd700
+    style I fill:#131633,stroke:#4cc9f0,stroke-width:2px,color:#ffffff
+    style P1 fill:#132234,stroke:#00cc66,stroke-width:2px,color:#2ee57d
+    style P2 fill:#132234,stroke:#00cc66,stroke-width:2px,color:#2ee57d
+    style O1 fill:#191b34,stroke:#ffd700,stroke-width:2px,color:#ffd700
+    style O2 fill:#191b34,stroke:#ffd700,stroke-width:2px,color:#ffd700
 ```
 
 ---
@@ -176,7 +172,7 @@ done
 
 <div align="center">
 
-*Happy coding & may all your solutions run in $O(n)$!* ✨
+*Happy coding & may all your solutions run in* `O(n)`! ✨
 
 **[⬆ Back to Top](#top)**
 
