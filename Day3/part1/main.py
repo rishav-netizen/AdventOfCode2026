@@ -14,7 +14,7 @@ for x in range(width):
         this_line.append(lines[y][x])
     grid.append(this_line)
 
-hashmap: list = [[0 for _ in range(height)] for _ in range(width)]
+hashmap: list = [[0 for _ in range(height)] for _ in range(width)]# quite literally LOL cuz 'hash'
 
 for x in range(width):
     for y in range(height):
