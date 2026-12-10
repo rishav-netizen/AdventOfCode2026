@@ -8,7 +8,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Advent of Code](https://img.shields.io/badge/Advent%20of%20Code-2026-0f0f23?style=for-the-badge&logo=adventofcode&logoColor=00cc66)](https://adventofcode.com/2026)
-[![Stars Earned](https://img.shields.io/badge/Stars-4%20%E2%AD%90-ffd700?style=for-the-badge&labelColor=0f0f23)](#solutions)
+[![Stars Earned](https://img.shields.io/badge/Stars-6%20%E2%AD%90-ffd700?style=for-the-badge&labelColor=0f0f23)](#solutions)
 [![Last Commit](https://img.shields.io/github/last-commit/rishav-netizen/AdventOfCode2026?style=for-the-badge&color=00cc66&labelColor=0f0f23)](https://github.com/rishav-netizen/AdventOfCode2026/commits/main)
 [![Repo Size](https://img.shields.io/github/repo-size/rishav-netizen/AdventOfCode2026?style=for-the-badge&color=4cc9f0&labelColor=0f0f23)](https://github.com/rishav-netizen/AdventOfCode2026)
 
@@ -26,7 +26,7 @@ Welcome to my **Advent of Code 2026** repository! This repo holds my clean, depe
 
 | ⭐ Stars Collected | 📅 Days Completed | 🐍 Language | 📦 External Dependencies |
 | :---: | :---: | :---: | :---: |
-| **4** | **2** (`Day 01` – `Day 02`) | **Python 3.11+** | **None (Stdlib Only)** |
+| **6** | **3** (`Day 01` – `Day 03`) | **Python 3.11+** | **None (Stdlib Only)** |
 
 ---
 
@@ -38,8 +38,9 @@ Welcome to my **Advent of Code 2026** repository! This repo holds my clean, depe
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Day 01** | Frequency Analysis & Extremum Products | `Hash Map` `Sorting` | `O(N + U log U)` | `O(U)` | ⭐⭐ | [Part 1](./Day1/part1/main.py) · [Part 2](./Day1/part2/main.py) · [Input](./Day1/input.txt) |
 | **Day 02** | Cyclic Ring Walk & Greedy Path Score | `Modular Math` `Greedy` | `O(N)` | `O(N)` | ⭐⭐ | [Part 1](./Day2/part1/main.py) · [Part 2](./Day2/part2/main.py) · [Input](./Day2/input.txt) |
+| **Day 03** | 2D Grid Square Counting (Axis & Rotated) | `2D Grid` `Geometry` | `O(N^3)` / `O(N^4)` | `O(N^2)` | ⭐⭐ | [Part 1](./Day3/part1/main.py) · [Part 2](./Day3/part2/main.py) · [Map](./Day3/map.txt) |
 
-> **Legend:** `⭐` Completed &nbsp;|&nbsp; `🚧` In Progress &nbsp;|&nbsp; `⬜` Pending &nbsp;&nbsp;•&nbsp;&nbsp; `N` = input size, `U` = unique elements
+> **Legend:** `⭐` Completed &nbsp;|&nbsp; `🚧` In Progress &nbsp;|&nbsp; `⬜` Pending &nbsp;&nbsp;•&nbsp;&nbsp; `N` = input size / grid side, `U` = unique elements
 
 ---
 
@@ -84,6 +85,19 @@ Click any day below to inspect the core algorithm, takeaways, and complexity not
 
 </details>
 
+<details>
+<summary><strong>🟦 Day 03 — 2D Grid Square Counting (Axis-Aligned & Rotated)</strong> &nbsp;<code>2D Grid</code> <code>Geometry</code> &nbsp;⭐⭐</summary>
+
+<br />
+
+- **Problem Core:** Given a `141 × 141` grid (`map.txt`) containing `#` markers, count all squares formed by 4 `#` vertices:
+  - **Part 1:** Count **axis-aligned** squares by storing `#` positions in a transposed `width × height` lookup matrix and checking `(x, y)`, `(x + side, y)`, `(x, y + side)`, and `(x + side, y + side)`.
+  - **Part 2:** Count **all squares (axis-aligned and rotated)** inscribed within each `side × side` bounding box by sweeping `rotation` from `0` to `side - 1` along the 4 edges.
+- **Complexity:** `O(N^3)` time (Part 1), `O(N^4)` time (Part 2), and `O(N^2)` space for an `N × N` grid.
+- **Solutions:** [Day3/part1/main.py](./Day3/part1/main.py) • [Day3/part2/main.py](./Day3/part2/main.py)
+
+</details>
+
 ---
 
 <a name="structure"></a>
@@ -104,6 +118,12 @@ AdventOfCode2026/
 │       └── main.py         # Part 2 solution
 ├── Day2/
 │   ├── input.txt           # Puzzle input for Day 2
+│   ├── part1/
+│   │   └── main.py         # Part 1 solution
+│   └── part2/
+│       └── main.py         # Part 2 solution
+├── Day3/
+│   ├── map.txt             # Puzzle grid map for Day 3
 │   ├── part1/
 │   │   └── main.py         # Part 1 solution
 │   └── part2/
@@ -132,7 +152,7 @@ flowchart LR
 ## 🚀 Running Solutions
 
 > [!NOTE]
-> Each `main.py` reads `../input.txt` relative to its own `part1/` or `part2/` directory, so execute scripts from inside their part folder (or in a subshell).
+> Each `main.py` reads its puzzle file (`../input.txt`, or `../map.txt` for Day 3) relative to its own `part1/` or `part2/` directory, so execute scripts from inside their part folder (or in a subshell).
 
 ### Clone & Run a Single Solution
 
