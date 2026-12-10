@@ -128,13 +128,13 @@
       <!-- Pill 1: Stars -->
       <rect x="0" y="0" width="156" height="32" rx="8" fill="#191b34" stroke="#ffd700" stroke-opacity="0.45" stroke-width="1" />
       <text x="78" y="20.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#ffd700">
-        ★ 6 Stars Earned
+        ★ 8 Stars Earned
       </text>
 
       <!-- Pill 2: Days -->
       <rect x="170" y="0" width="144" height="32" rx="8" fill="#132234" stroke="#00cc66" stroke-opacity="0.45" stroke-width="1" />
       <text x="242" y="20.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#2ee57d">
-        ✓ Days 01 – 03
+        ✓ Days 01 – 04
       </text>
 
       <!-- Pill 3: Zero Deps -->

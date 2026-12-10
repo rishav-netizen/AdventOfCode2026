@@ -8,7 +8,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Advent of Code](https://img.shields.io/badge/Advent%20of%20Code-2026-0f0f23?style=for-the-badge&logo=adventofcode&logoColor=00cc66)](https://adventofcode.com/2026)
-[![Stars Earned](https://img.shields.io/badge/Stars-6%20%E2%AD%90-ffd700?style=for-the-badge&labelColor=0f0f23)](#solutions)
+[![Stars Earned](https://img.shields.io/badge/Stars-8%20%E2%AD%90-ffd700?style=for-the-badge&labelColor=0f0f23)](#solutions)
 [![Last Commit](https://img.shields.io/github/last-commit/rishav-netizen/AdventOfCode2026?style=for-the-badge&color=00cc66&labelColor=0f0f23)](https://github.com/rishav-netizen/AdventOfCode2026/commits/main)
 [![Repo Size](https://img.shields.io/github/repo-size/rishav-netizen/AdventOfCode2026?style=for-the-badge&color=4cc9f0&labelColor=0f0f23)](https://github.com/rishav-netizen/AdventOfCode2026)
 
@@ -26,7 +26,7 @@ Welcome to my **Advent of Code 2026** repository! This repo holds my clean, depe
 
 | ⭐ Stars Collected | 📅 Days Completed | 🐍 Language | 📦 External Dependencies |
 | :---: | :---: | :---: | :---: |
-| **6** | **3** (`Day 01` – `Day 03`) | **Python 3.11+** | **None (Stdlib Only)** |
+| **8** | **4** (`Day 01` – `Day 04`) | **Python 3.11+** | **None (Stdlib Only)** |
 
 ---
 
@@ -39,6 +39,7 @@ Welcome to my **Advent of Code 2026** repository! This repo holds my clean, depe
 | **Day 01** | Frequency Analysis & Extremum Products | `Hash Map` `Sorting` | `O(N + U log U)` | `O(U)` | ⭐⭐ | [Part 1](./Day1/part1/main.py) · [Part 2](./Day1/part2/main.py) · [Input](./Day1/input.txt) |
 | **Day 02** | Cyclic Ring Walk & Greedy Path Score | `Modular Math` `Greedy` | `O(N)` | `O(N)` | ⭐⭐ | [Part 1](./Day2/part1/main.py) · [Part 2](./Day2/part2/main.py) · [Input](./Day2/input.txt) |
 | **Day 03** | 2D Grid Square Counting (Axis & Rotated) | `2D Grid` `Geometry` | `O(N^3)` / `O(N^4)` | `O(N^2)` | ⭐⭐ | [Part 1](./Day3/part1/main.py) · [Part 2](./Day3/part2/main.py) · [Map](./Day3/map.txt) |
+| **Day 04** | Wildcard Barcode Period Detection | `Strings` `Periodicity` | `O(N^2)` | `O(N)` | ⭐⭐ | [Part 1](./Day4/part1/main.py) · [Part 2](./Day4/part2/main.py) · [Input](./Day4/input.txt) |
 
 > **Legend:** `⭐` Completed &nbsp;|&nbsp; `🚧` In Progress &nbsp;|&nbsp; `⬜` Pending &nbsp;&nbsp;•&nbsp;&nbsp; `N` = input size / grid side, `U` = unique elements
 
@@ -98,6 +99,19 @@ Click any day below to inspect the core algorithm, takeaways, and complexity not
 
 </details>
 
+<details>
+<summary><strong>🏷️ Day 04 — Wildcard Barcode Period Detection</strong> &nbsp;<code>Strings</code> <code>Periodicity</code> &nbsp;⭐⭐</summary>
+
+<br />
+
+- **Problem Core:** Given barcode strings containing `?` wildcards (`4,015` lines in `input.txt`), find the smallest repeating period `length` such that every residue class `offset mod length` contains at most one distinct non-`?` character:
+  - **Part 1:** Evaluate `instructions(line)` independently on each barcode line and sum the shortest valid period lengths.
+  - **Part 2:** Concatenate all stripped lines into a single combined `barcode` string and find its shortest repeating period.
+- **Complexity:** `O(L^2)` worst-case time per string of length `L` (`O(sum(L_i^2))` for Part 1, `O(M^2)` worst-case for Part 2 across total length `M`) and `O(N)` space.
+- **Solutions:** [Day4/part1/main.py](./Day4/part1/main.py) • [Day4/part2/main.py](./Day4/part2/main.py)
+
+</details>
+
 ---
 
 <a name="structure"></a>
@@ -124,6 +138,14 @@ AdventOfCode2026/
 │       └── main.py         # Part 2 solution
 ├── Day3/
 │   ├── map.txt             # Puzzle grid map for Day 3
+│   ├── part1/
+│   │   └── main.py         # Part 1 solution
+│   └── part2/
+│       └── main.py         # Part 2 solution
+├── Day4/
+│   ├── input.txt           # Puzzle input for Day 4
+│   ├── test1.txt           # Sample input (Part 1)
+│   ├── test2.txt           # Sample input (Part 2)
 │   ├── part1/
 │   │   └── main.py         # Part 1 solution
 │   └── part2/
