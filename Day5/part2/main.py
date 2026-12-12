@@ -63,7 +63,7 @@ buttons = [make_button(tok) for tok in raw_buttons]
 
 # cuz we start from 0 on the mircrowave's display
 seen: set[int] = {0} 
-queue: deque[int] = {0}
+queue: deque[int] = deque([0])
 
 # bfs but we use queue cuz we can use any amount of button clicks not just three so we have to go until the limit
 while queue:
